@@ -3,7 +3,7 @@
   let expr = '';
   // Configure your deployed Google Apps Script Web App URL and secret token.
   // For security, create a local `config.js` (copy `config.example.js`) and fill the secret.
-  let GAS_DEPLOYMENT_URL = 'https://script.google.com/macros/s/AKfycbyKkGHglIidtL7UVn4TpkPWM0zY82oDDw-MoTdgcwxh69Y4U3Ea53VMTAa1A4lM-HqX/exec';
+  let GAS_DEPLOYMENT_URL = 'https://script.google.com/macros/s/AKfycbyqHJvyA47Ru0pC_C70KCcsoDHsnbeVJQXatmGphAEze28Q0TW8yGqULk8Tztujwy45/exec';
   let GAS_WEBHOOK_SECRET = 'REPLACE_WITH_YOUR_SECRET';
   // If a global `CONFIG` exists (from config.js), prefer its values.
   try{

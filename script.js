@@ -1,9 +1,17 @@
 (() => {
   const displayEl = document.getElementById('display');
   let expr = '';
-  // Configure your deployed Google Apps Script Web App URL and secret token
-  const GAS_DEPLOYMENT_URL = 'https://script.google.com/macros/s/AKfycbyKkGHglIidtL7UVn4TpkPWM0zY82oDDw-MoTdgcwxh69Y4U3Ea53VMTAa1A4lM-HqX/exec';
-  const GAS_WEBHOOK_SECRET = 'REPLACE_WITH_YOUR_SECRET';
+  // Configure your deployed Google Apps Script Web App URL and secret token.
+  // For security, create a local `config.js` (copy `config.example.js`) and fill the secret.
+  let GAS_DEPLOYMENT_URL = 'https://script.google.com/macros/s/AKfycbyKkGHglIidtL7UVn4TpkPWM0zY82oDDw-MoTdgcwxh69Y4U3Ea53VMTAa1A4lM-HqX/exec';
+  let GAS_WEBHOOK_SECRET = 'REPLACE_WITH_YOUR_SECRET';
+  // If a global `CONFIG` exists (from config.js), prefer its values.
+  try{
+    if (window.CONFIG) {
+      GAS_DEPLOYMENT_URL = window.CONFIG.GAS_DEPLOYMENT_URL || GAS_DEPLOYMENT_URL;
+      GAS_WEBHOOK_SECRET = window.CONFIG.GAS_WEBHOOK_SECRET || GAS_WEBHOOK_SECRET;
+    }
+  }catch(e){ /* ignore in non-browser contexts */ }
 
   function updateDisplay(text){
     displayEl.textContent = text;

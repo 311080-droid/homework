@@ -127,6 +127,12 @@ function sendCalculationToGAS(expression, result){
 // sendCalculationToGAS(expr, exprResult);
 ```
 
+推薦作法：使用本地 `config.js` 儲存部署 URL 與 secret，並把 `config.js` 加入 `.gitignore`。
+
+1. 複製專案中的 `config.example.js` 為 `config.js`。
+2. 在 `config.js` 中填入 `GAS_WEBHOOK_SECRET`（及 `GAS_DEPLOYMENT_URL` 如需覆寫）。
+3. 你的前端會讀取 `window.CONFIG`（來自 `config.js`）以取得 secret，避免把密鑰寫進原始程式碼檔案。
+
 若你想在本地開發時避免暴露 `YOUR_SECRET`，可在後端實作更複雜的驗證或透過代理伺服器保護金鑰。
 
 ---

@@ -12,4 +12,10 @@
 - [index.html](index.html)
 - [styles.css](styles.css)
 - [script.js](script.js)
+安全性說明：不要把密鑰直接提交到版本控制。
+
+1. 請複製 `config.example.js` 為 `config.js`，並填入 `GAS_WEBHOOK_SECRET`。
+2. 專案已在 `.gitignore` 中忽略 `config.js`。
+3. 參考 `GAS_WRITE_TO_SHEET.md` 內的步驟設定 Apps Script 的 `WEBHOOK_SECRET`。
+
 # homework

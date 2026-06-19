@@ -1,6 +1,9 @@
 (() => {
   const displayEl = document.getElementById('display');
   let expr = '';
+  // Configure your deployed Google Apps Script Web App URL and secret token
+  const GAS_DEPLOYMENT_URL = 'https://script.google.com/macros/s/AKfycbyKkGHglIidtL7UVn4TpkPWM0zY82oDDw-MoTdgcwxh69Y4U3Ea53VMTAa1A4lM-HqX/exec';
+  const GAS_WEBHOOK_SECRET = 'REPLACE_WITH_YOUR_SECRET';
 
   function updateDisplay(text){
     displayEl.textContent = text;
@@ -60,10 +63,25 @@
         const rounded = Math.round((res + Number.EPSILON) * 1e12)/1e12;
         expr = String(rounded);
         updateDisplay(expr);
+        // send result to Google Apps Script (best-effort, non-blocking)
+        try{ sendCalculationToGAS(safe, expr); }catch(e){ console.warn('GAS send failed', e); }
       } else {
         updateDisplay('Error'); expr='';
       }
     }catch(e){ updateDisplay('Error'); expr=''; }
+  }
+
+  function sendCalculationToGAS(expression, result){
+    if (!GAS_DEPLOYMENT_URL) return;
+    const payload = { token: GAS_WEBHOOK_SECRET, expression, result, meta: navigator.userAgent };
+    fetch(GAS_DEPLOYMENT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    })
+    .then(r=>r.json())
+    .then(j=>console.log('GAS response', j))
+    .catch(err=>console.warn('GAS send error', err));
   }
 
   document.querySelectorAll('.buttons button').forEach(btn=>{
